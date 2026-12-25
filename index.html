@@ -112,12 +112,12 @@ h1{margin:0;font-size:clamp(46px,6.2vw,88px);line-height:1.02;font-weight:500;le
 @media (max-width:400px){.frise .ic:nth-child(n+7){display:none}}
 
 /* ============ chiffres ============ */
-.chiffres{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--filet);border-bottom:1px solid var(--filet)}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--filet);border-bottom:1px solid var(--filet)}
 .chiffre{padding:34px 26px 30px;border-left:1px solid var(--filet)}
 .chiffre:first-child{border-left:0;padding-left:0}
 .chiffre b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--perle);letter-spacing:-.02em}
 .chiffre span{display:block;margin-top:12px;font-size:14px;line-height:1.45;color:var(--sourdine-clair);max-width:18ch}
-@media (max-width:800px){.chiffres{grid-template-columns:1fr 1fr}.chiffre:nth-child(3){border-left:0;padding-left:0}.chiffre:nth-child(n+3){border-top:1px solid var(--filet)}.chiffre{padding:26px 18px}}
+@media (max-width:800px){.chiffres{grid-template-columns:1fr 1fr}.chiffre:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--filet)}.chiffre{padding:26px 18px}}
 
 /* ============ sections ============ */
 section{padding:140px 0 40px;position:relative;scroll-margin-top:70px}
@@ -286,6 +286,10 @@ html.fige .piste{animation:none}
 .visuel.portrait img{position:absolute;left:50%;top:12%;width:44%;height:auto;transform:translateX(-50%) rotate(-3deg);border-radius:18px;box-shadow:0 0 0 5px #0b1220,0 0 0 6px rgba(255,255,255,.12),0 24px 40px rgba(0,0,0,.55)}
 .carte:hover .visuel.paysage img{transform:scale(1.04)}
 .carte:hover .visuel.portrait img{transform:translateX(-50%) rotate(-1deg) translateY(-6px)}
+/* application sans image publiée : le fil à plomb tient la place */
+.visuel.sans::before{content:"";position:absolute;left:50%;top:0;width:2px;height:22%;margin-left:-1px;background:linear-gradient(transparent,var(--perle))}
+.visuel.sans svg{position:absolute;left:50%;top:15%;height:66%;width:auto;aspect-ratio:1;transform:translateX(-50%);color:var(--perle)}
+.visuel.sans + h4{margin-top:42px}
 .visuel .etat{position:absolute;top:14px;left:14px;background:rgba(10,19,34,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .carte .haut{margin-top:-30px;margin-bottom:16px;position:relative}
 .carte .haut .ic{box-shadow:0 0 0 4px var(--panneau),0 10px 24px rgba(0,0,0,.45)}
@@ -336,7 +340,7 @@ html.fige .piste{animation:none}
 
 <!-- ================= ACCUEIL ================= -->
 <div class="hero" id="haut">
-  <div class="mur" aria-hidden="true"><div class="rang"><div class="piste"><img src="assets/jeux/centuriesoffoam.webp" alt=""><img src="assets/captures/embertoorbit.webp" alt=""><img src="assets/jeux/fullreverse.webp" alt=""><img src="assets/jeux/flameofages.webp" alt=""><img src="assets/jeux/centuriesoffoam.webp" alt=""><img src="assets/captures/embertoorbit.webp" alt=""><img src="assets/jeux/fullreverse.webp" alt=""><img src="assets/jeux/flameofages.webp" alt=""></div></div><div class="rang"><div class="piste"><img src="assets/jeux/thelongreform.webp" alt=""><img src="assets/jeux/m-centuries.webp" alt=""><img src="assets/jeux/bannerbuilt.webp" alt=""><img src="assets/captures/embertoorbit-mars.webp" alt=""><img src="assets/jeux/thelongreform.webp" alt=""><img src="assets/jeux/m-centuries.webp" alt=""><img src="assets/jeux/bannerbuilt.webp" alt=""><img src="assets/captures/embertoorbit-mars.webp" alt=""></div></div><div class="rang"><div class="piste"><img src="assets/jeux/m-flame.webp" alt=""><img src="assets/jeux/fullreverse.webp" alt=""><img src="assets/jeux/centuriesoffoam.webp" alt=""><img src="assets/captures/embertoorbit.webp" alt=""><img src="assets/jeux/m-flame.webp" alt=""><img src="assets/jeux/fullreverse.webp" alt=""><img src="assets/jeux/centuriesoffoam.webp" alt=""><img src="assets/captures/embertoorbit.webp" alt=""></div></div></div>
+  <div class="mur" aria-hidden="true"><div class="rang"><div class="piste"><img src="assets/jeux/centuriesoffoam.webp" alt=""><img src="assets/captures/embertoorbit.webp" alt=""><img src="assets/jeux/fullreverse.webp" alt=""><img src="assets/jeux/flameofages.webp" alt=""><img src="assets/jeux/centuriesoffoam.webp" alt=""><img src="assets/captures/embertoorbit.webp" alt=""><img src="assets/jeux/fullreverse.webp" alt=""><img src="assets/jeux/flameofages.webp" alt=""></div></div><div class="rang"><div class="piste"><img src="assets/jeux/thelongreform.webp" alt=""><img src="assets/jeux/m-centuries.webp" alt=""><img src="assets/jeux/m-flame.webp" alt=""><img src="assets/captures/embertoorbit-mars.webp" alt=""><img src="assets/jeux/thelongreform.webp" alt=""><img src="assets/jeux/m-centuries.webp" alt=""><img src="assets/jeux/m-flame.webp" alt=""><img src="assets/captures/embertoorbit-mars.webp" alt=""></div></div><div class="rang"><div class="piste"><img src="assets/jeux/m-flame.webp" alt=""><img src="assets/jeux/fullreverse.webp" alt=""><img src="assets/jeux/centuriesoffoam.webp" alt=""><img src="assets/captures/embertoorbit.webp" alt=""><img src="assets/jeux/m-flame.webp" alt=""><img src="assets/jeux/fullreverse.webp" alt=""><img src="assets/jeux/centuriesoffoam.webp" alt=""><img src="assets/captures/embertoorbit.webp" alt=""></div></div></div>
   <div class="voile" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="hero-int">
@@ -352,11 +356,11 @@ html.fige .piste{animation:none}
     </div>
   </div>
   <div class="frise" aria-label="Quelques icônes des jeux">
-    <img class="ic mini" src="assets/apps/deckora-160.webp" srcset="assets/apps/deckora-160.webp 1x, assets/apps/deckora-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/embertoorbit-160.webp" srcset="assets/apps/embertoorbit-160.webp 1x, assets/apps/embertoorbit-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/centuriesoffoam-160.webp" srcset="assets/apps/centuriesoffoam-160.webp 1x, assets/apps/centuriesoffoam-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/lucidor-160.webp" srcset="assets/apps/lucidor-160.webp 1x, assets/apps/lucidor-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/thetimebarrier-160.webp" srcset="assets/apps/thetimebarrier-160.webp 1x, assets/apps/thetimebarrier-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/fullreverse-160.webp" srcset="assets/apps/fullreverse-160.webp 1x, assets/apps/fullreverse-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/flameofages-160.webp" srcset="assets/apps/flameofages-160.webp 1x, assets/apps/flameofages-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/bannerbuilt-160.webp" srcset="assets/apps/bannerbuilt-160.webp 1x, assets/apps/bannerbuilt-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async">
+    <img class="ic mini" src="assets/apps/deckora-160.webp" srcset="assets/apps/deckora-160.webp 1x, assets/apps/deckora-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/embertoorbit-160.webp" srcset="assets/apps/embertoorbit-160.webp 1x, assets/apps/embertoorbit-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/centuriesoffoam-160.webp" srcset="assets/apps/centuriesoffoam-160.webp 1x, assets/apps/centuriesoffoam-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/lucidor-160.webp" srcset="assets/apps/lucidor-160.webp 1x, assets/apps/lucidor-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/thetimebarrier-160.webp" srcset="assets/apps/thetimebarrier-160.webp 1x, assets/apps/thetimebarrier-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/fullreverse-160.webp" srcset="assets/apps/fullreverse-160.webp 1x, assets/apps/fullreverse-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async"><img class="ic mini" src="assets/apps/flameofages-160.webp" srcset="assets/apps/flameofages-160.webp 1x, assets/apps/flameofages-320.webp 2x" width="52" height="52" alt="" loading="lazy" decoding="async">
   </div>
 </div>
 
-<div class="chiffres wrap rev"><div class="chiffre"><b>10</b><span>jeux, sortis ou en préparation</span></div><div class="chiffre"><b>3</b><span>applications sur l'App Store</span></div><div class="chiffre"><b>1</b><span>jeu en validation chez Apple</span></div><div class="chiffre"><b>0</b><span>publicité pendant une partie</span></div></div>
+<div class="chiffres wrap rev"><div class="chiffre"><b>10</b><span>jeux, sortis ou en préparation</span></div><div class="chiffre"><b>3</b><span>applications sur l'App Store</span></div><div class="chiffre"><b>0</b><span>publicité pendant une partie</span></div></div>
 
 <!-- ================= DISPONIBLES ================= -->
 <section id="disponibles">
@@ -406,13 +410,13 @@ html.fige .piste{animation:none}
     <header class="titre-section rev">
       <p class="surtitre"><span>02</span>Catalogue</p>
       <h2>En préparation</h2>
-      <p class="chapo">Dix applications sont en cours, dont une déjà envoyée à Apple. Je n'annonce pas de date&nbsp;: chacune sort quand elle est prête.</p>
+      <p class="chapo">Dix applications sont en cours. Je n'annonce pas de date&nbsp;: chacune sort quand elle est prête.</p>
     </header>
     <div class="filtres rev" role="group" aria-label="Filtrer par genre"><button type="button" class="filtre" aria-pressed="true" data-filtre="tout">Tout<span>13</span></button><button type="button" class="filtre" aria-pressed="false" data-filtre="cartes">Jeux de cartes<span>1</span></button><button type="button" class="filtre" aria-pressed="false" data-filtre="strategie">Stratégie<span>5</span></button><button type="button" class="filtre" aria-pressed="false" data-filtre="reflexion">Réflexion et casse-têtes<span>2</span></button><button type="button" class="filtre" aria-pressed="false" data-filtre="arcade">Arcade et action<span>2</span></button><button type="button" class="filtre" aria-pressed="false" data-filtre="batiment">Bâtiment<span>2</span></button><button type="button" class="filtre" aria-pressed="false" data-filtre="sport">Sport et plein air<span>1</span></button></div>
     <p class="vide" hidden>Les applications de ce genre déjà disponibles sont présentées plus haut.</p>
     <div class="grille rev">
         <article class="carte large" data-cat="strategie" style="--accent:#D0704E">
-          <div class="visuel paysage"><img src="assets/jeux/centuriesoffoam.webp" alt="Capture d’écran de CENTURIES OF FOAM" loading="lazy" decoding="async"><span class="etat validation">En validation chez Apple</span></div>
+          <div class="visuel paysage"><img src="assets/jeux/centuriesoffoam.webp" alt="Capture d’écran de CENTURIES OF FOAM" loading="lazy" decoding="async"><span class="etat dev">En développement</span></div>
           <div class="haut"><img class="ic" src="assets/apps/centuriesoffoam-160.webp" srcset="assets/apps/centuriesoffoam-160.webp 1x, assets/apps/centuriesoffoam-320.webp 2x" width="56" height="56" alt="" loading="lazy" decoding="async"></div>
           <h4>CENTURIES OF FOAM</h4>
           <p class="genre">Stratégie</p>
@@ -436,8 +440,7 @@ html.fige .piste{animation:none}
           
         </article>
         <article class="carte" data-cat="strategie" style="--accent:#4DBB8B">
-          <div class="visuel paysage"><img src="assets/jeux/bannerbuilt.webp" alt="Capture d’écran de BANNERBUILT" loading="lazy" decoding="async"><span class="etat dev">En développement</span></div>
-          <div class="haut"><img class="ic" src="assets/apps/bannerbuilt-160.webp" srcset="assets/apps/bannerbuilt-160.webp 1x, assets/apps/bannerbuilt-320.webp 2x" width="56" height="56" alt="" loading="lazy" decoding="async"></div>
+          <div class="visuel sans"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#plomb-seul"/></svg><span class="etat dev">En développement</span></div>
           <h4>BANNERBUILT</h4>
           <p class="genre">Stratégie</p>
           <p>Un jeu de stratégie en temps réel avec pause, dans un monde de briques. Huit peuples imaginaires s'y disputent des cités dont les murs tombent brique par brique, là où frappe le bélier.</p>
