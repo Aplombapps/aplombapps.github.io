@@ -1,17 +1,59 @@
-/* Pages légales d'aplombapps.com : même charte que l'accueil (nuit, perle, laiton, Manrope). */
-@import url("/assets/fonts/manrope.css");
-:root{--nuit:#0A1322;--perle:#EDF0F7;--pale:#C3CEE0;--sourdine:#7E8CA3;--laiton:#C9A227;--laiton-2:#E3C25F;--filet:rgba(237,240,247,.09)}
+/* Pages d'assistance et pages juridiques d'aplombapps.com : tout leur habillage est ici, les textes restent dans les pages.
+   La couleur et l'image viennent du jeu, reconnu par l'adresse canonique de la page. Sans « :has() », la page garde le bleu d'Aplomb. */
+@font-face{font-family:Archivo;src:url("/assets/site/polices/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@property --descente{syntax:"<length-percentage>";inherits:true;initial-value:0px}
+:root{--fond:#1d44a6;--encre:#fff;--texte:#1b222c;--perle:#0c1118;--laiton:#C9A227;--maquette:none;--tranche:clamp(40px,8.8vw,140px);--debut:calc(var(--tranche) + clamp(18px,4.2vw,68px));--bord:clamp(18px,4vw,64px)}
+:root{--logo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -90 389 128'%3E%3Cg fill='%23000'%3E%3Cpath d='M12.85 0L2 0L25.40-72L40.45-72L63.85 0L53 0L47.65-16.25L18.10-16.25L12.85 0ZM21.30-26.05L44.45-26.05L32.80-61.55L21.30-26.05ZM98.20 1.50L98.20 1.50Q90.45 1.50 85.20-2.30L85.20-2.30Q84.20-3 83.30-3.80L83.30-3.80L83.30 24L72.80 24L72.80-54L82.10-54L82.10-49.15Q83.50-50.60 85.15-51.80L85.15-51.80Q90.35-55.50 98-55.50L98-55.50Q105.60-55.50 111.13-51.78Q116.65-48.05 119.65-41.63Q122.65-35.20 122.65-27.05L122.65-27.05Q122.65-18.95 119.68-12.48Q116.70-6 111.23-2.25Q105.75 1.50 98.20 1.50ZM96.75-7.95L96.75-7.95Q101.75-7.95 105.03-10.50Q108.30-13.05 109.93-17.38Q111.55-21.70 111.55-27.05L111.55-27.05Q111.55-32.35 109.93-36.65Q108.30-40.95 104.95-43.50Q101.60-46.05 96.40-46.05L96.40-46.05Q91.50-46.05 88.33-43.65Q85.15-41.25 83.63-36.95Q82.10-32.65 82.10-27.05Q82.10-21.45 83.60-17.15Q85.10-12.85 88.35-10.40Q91.60-7.95 96.75-7.95Z'/%3E%3Cpath d='M193.55 1.50L193.55 1.50Q185.45 1.50 179.50-2.15Q173.55-5.80 170.33-12.23Q167.10-18.65 167.10-27.05L167.10-27.05Q167.10-35.50 170.40-41.93Q173.70-48.35 179.65-51.93Q185.60-55.50 193.55-55.50L193.55-55.50Q201.65-55.50 207.60-51.85Q213.55-48.20 216.80-41.80Q220.05-35.40 220.05-27.05L220.05-27.05Q220.05-18.60 216.78-12.18Q213.50-5.75 207.55-2.13Q201.60 1.50 193.55 1.50ZM193.55-8.35L193.55-8.35Q201.30-8.35 205.13-13.58Q208.95-18.80 208.95-27.05L208.95-27.05Q208.95-35.50 205.08-40.58Q201.20-45.65 193.55-45.65L193.55-45.65Q188.30-45.65 184.90-43.28Q181.50-40.90 179.85-36.73Q178.20-32.55 178.20-27.05L178.20-27.05Q178.20-18.55 182.10-13.45Q186.00-8.35 193.55-8.35ZM306.20 0L295.75 0L295.80-33.65Q295.80-39.50 292.80-42.78Q289.80-46.05 284.90-46.05L284.90-46.05Q281.90-46.05 279.43-44.68Q276.95-43.30 275.43-40.58Q273.90-37.85 273.90-33.75L273.90-33.75L273.90-33.75L273.85 0L263.40 0L263.45-33.45Q263.45-39.35 260.48-42.70Q257.50-46.05 252.50-46.05L252.50-46.05Q247.55-46.05 244.53-42.65Q241.50-39.25 241.50-33.75L241.50-33.75L241.50 0L231 0L231-54L240.30-54L240.30-48.20Q242.60-51.10 245.95-52.95L245.95-52.95Q250.30-55.35 255.80-55.35L255.80-55.35Q261.55-55.35 265.60-52.95L265.60-52.95Q269.40-50.65 271.50-46.70L271.50-46.70Q274-50.70 278.15-53L278.15-53Q282.50-55.35 287.90-55.35L287.90-55.35Q296.65-55.35 301.45-50.10Q306.25-44.85 306.25-36.15L306.25-36.15L306.20 0ZM344.60 1.50L344.60 1.50Q336.85 1.50 331.60-2.30L331.60-2.30Q329.90-3.50 328.50-4.95L328.50-4.95L328.50 0L319.20 0L319.20-72L329.70-72L329.70-50.30Q330.55-51.10 331.55-51.80L331.55-51.80Q336.75-55.50 344.40-55.50L344.40-55.50Q352-55.50 357.52-51.78Q363.05-48.05 366.05-41.63Q369.05-35.20 369.05-27.05L369.05-27.05Q369.05-18.95 366.07-12.48Q363.10-6 357.63-2.25Q352.15 1.50 344.60 1.50ZM343.15-7.95L343.15-7.95Q348.15-7.95 351.43-10.50Q354.70-13.05 356.32-17.38Q357.95-21.70 357.95-27.05L357.95-27.05Q357.95-32.35 356.32-36.65Q354.70-40.95 351.35-43.50Q348-46.05 342.80-46.05L342.80-46.05Q337.90-46.05 334.73-43.65Q331.55-41.25 330.02-36.95Q328.50-32.65 328.50-27.05Q328.50-21.45 330-17.15Q331.50-12.85 334.75-10.40Q338-7.95 343.15-7.95Z'/%3E%3C/g%3E%3Cg transform='translate(144.875 -70)'%3E%3Ccircle r='5.2' fill='%23000'/%3E%3Crect x='-2.6' y='3.6' width='5.2' height='55.4' rx='2.6' fill='%23000'/%3E%3Cpolygon points='-13%2C63.6 13%2C63.6 13%2C72.8 0%2C93 -13%2C72.8' fill='%23C9A227' style='fill:%23000'/%3E%3C/g%3E%3C/svg%3E");--maquette:url("/assets/site/images/tete-accueil.webp");--haut:min(47vw,330px);--place:calc(min(47vw,330px) + 26px)}
+html:has(link[rel="canonical"][href*="aplombapps.com/embertoorbit/"]){--fond:#16224f;--encre:#ffe9cf;--maquette:url("/assets/site/images/tete-ember-to-orbit.webp");--haut:min(56vw,330px);--place:calc(min(56vw,330px) + 14px)}
+html:has(link[rel="canonical"][href*="aplombapps.com/centuriesoffoam/"]){--fond:#14719c;--encre:#ffffff;--maquette:url("/assets/site/images/tete-centuries-of-foam.webp");--haut:min(56vw,330px);--place:calc(min(56vw,330px) + 14px)}
+html:has(link[rel="canonical"][href*="aplombapps.com/lucidor/"]){--fond:#f5b335;--encre:#1c1a2e;--maquette:url("/assets/site/images/tete-lucidor.webp");--haut:min(56vw,330px);--place:calc(min(56vw,330px) + 14px)}
+html:has(link[rel="canonical"][href*="aplombapps.com/lettermason/"]){--fond:#b03a27;--encre:#fff3e6;--maquette:url("/assets/site/images/tete-letter-mason.webp");--haut:min(56vw,330px);--place:calc(min(56vw,330px) + 14px)}
+html:has(link[rel="canonical"][href*="aplombapps.com/flameofages/"]){--fond:#d9743c;--encre:#1b1410;--maquette:url("/assets/site/images/tete-flame-of-ages.webp");--haut:min(56vw,330px);--place:calc(min(56vw,330px) + 14px)}
+html:has(link[rel="canonical"][href*="aplombapps.com/fullreverse/"]){--fond:#33396f;--encre:#ffd9b0;--maquette:url("/assets/site/images/tete-full-reverse.webp");--haut:min(56vw,330px);--place:calc(min(56vw,330px) + 14px)}
+html:has(link[rel="canonical"][href*="aplombapps.com/thetimebarrier/"]){--fond:#ee7d66;--encre:#2a1020;--maquette:url("/assets/site/images/tete-the-time-barrier.webp");--haut:min(56vw,330px);--place:calc(min(56vw,330px) + 14px)}
+html:has(link[rel="canonical"][href*="aplombapps.com/firna/"]){--fond:#a7cbea;--encre:#12263f;--maquette:url("/assets/site/images/tete-firna.webp");--haut:min(56vw,330px);--place:calc(min(56vw,330px) + 14px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--nuit);color:var(--pale);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
-a{color:var(--laiton-2);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--laiton);outline-offset:3px;border-radius:4px}
-::selection{background:var(--laiton);color:var(--nuit)}
-.page{width:min(760px,calc(100vw - 32px));margin:0 auto;padding:56px 0 96px}
-.retour{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);text-decoration:none;margin-bottom:40px}
-.retour:hover{color:var(--laiton-2)}
-h1{color:var(--perle);font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
-.maj{color:var(--sourdine);font-size:13.5px;margin:0 0 36px}
-h2{color:var(--perle);font-size:18px;margin:40px 0 10px;padding-top:24px;border-top:1px solid var(--filet);font-weight:700}
-b{color:var(--perle);font-weight:600}
-ul{padding-left:1.2em}
-li{margin:.3em 0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--fond) #fff}
+body{margin:0;background:var(--fond);color:var(--texte);font:400 18px/1.6 Archivo,system-ui,-apple-system,sans-serif;--descente:46vh}
+a{color:inherit;text-decoration-color:color-mix(in srgb,var(--fond) 70%,#fff);text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:2px}
+::selection{background:var(--fond);color:var(--encre)}
+
+/* la tranche de couleur, où le fil descend avec la lecture */
+.page{min-height:100vh;display:grid;align-content:start;grid-template-columns:[plein-start] var(--debut) [texte-start] minmax(0,70ch) [texte-end] minmax(var(--bord),1fr) [plein-end];padding:0 0 max(56px,7vh);background:linear-gradient(90deg,var(--fond) var(--tranche),#fff 0);overflow-wrap:break-word} /* le blanc est ici, pas sur « body » : Safari prolonge la couleur de « body » sous l'heure */
+body::before,body::after{content:"";position:fixed;z-index:4;pointer-events:none;top:0;left:calc(var(--tranche)/2)}
+body::before{width:1.5px;height:var(--descente);background:var(--encre)}
+body::after{width:20px;height:33px;margin-left:-9.25px;transform:translateY(var(--descente));background:var(--laiton);clip-path:polygon(38% 0,62% 0,62% 12%,100% 18%,100% 46%,50% 100%,0 46%,0 18%,38% 12%)}
+@supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){body{animation:descendre linear both;animation-timeline:scroll(root)}}}
+@keyframes descendre{from{--descente:15vh}to{--descente:calc(100vh - 62px)}}
+
+/* en-tête : la maquette du jeu sur sa couleur, le titre en grand */
+.page>*{grid-column:texte;margin:0;min-width:0}
+.page::before{content:"";grid-column:plein;grid-row:1/4;padding:20px clamp(0px,2vw,40px) 0 53vw;background:var(--maquette) right bottom/contain no-repeat content-box,linear-gradient(var(--fond) 0 0)}
+.page:not(:has(>h1+.maj))::before{grid-row:1/3}
+.page>.retour{grid-row:1;justify-self:start;color:var(--encre);font-size:17px;font-weight:620;text-decoration:none;padding:22px 0;line-height:1.3}.retour:hover{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:currentColor}
+.page>.retour[href="/"]{font-size:0;width:112px;height:37px;padding:0;margin:18px 0 0;color:var(--encre);background:currentColor;-webkit-mask:var(--logo) 0 0/100% 100% no-repeat;mask:var(--logo) 0 0/100% 100% no-repeat}
+.page>h1{grid-row:2;grid-column:texte-start/plein-end;max-width:min(13.5ch,44vw);color:var(--encre);font-size:clamp(33px,4.5vw,70px);line-height:.98;font-weight:800;letter-spacing:-.036em;text-wrap:balance;padding:clamp(56px,13vh,150px) 0 clamp(20px,3vh,34px)}
+.page:not(:has(>h1+.maj))>h1{padding-bottom:clamp(38px,6vh,72px)}
+.page>h1+.maj{grid-row:3;grid-column:texte-start/plein-end;max-width:min(44ch,38vw);color:var(--encre);font-size:17px;line-height:1.45;padding:0 0 clamp(38px,6vh,72px)}.page>h1+.maj a{text-decoration-color:currentColor}
+
+/* le texte */
+.page>h1+.maj+*,.page>h1+:not(.maj){margin-top:clamp(34px,6vh,64px)!important}
+p,li{text-wrap:pretty}p,ul,ol{margin:0 0 1.05em}.page>p,.page>ul,.page>ol{margin-bottom:1.05em}
+.page h2{color:var(--perle);font-size:clamp(25px,2.3vw,34px);line-height:1.1;font-weight:760;letter-spacing:-.024em;margin:1.5em 0 .5em;text-wrap:balance}
+.page h3{color:var(--perle);font-size:20px;line-height:1.25;font-weight:720;letter-spacing:-.012em;margin:1.3em 0 .4em}
+b,strong{color:var(--perle);font-weight:680}p>b:first-child:has(+br){display:inline-block;font-size:1.12em;line-height:1.3;font-weight:720;letter-spacing:-.01em;padding-bottom:.22em}
+ul,ol{padding-left:1.15em}li{margin:.4em 0}li::marker{color:color-mix(in srgb,var(--fond) 80%,#000)}
+code{font-size:.92em}
+.page .tableau{overflow-x:auto;margin:6px 0 1.4em}.page table{font-size:16px;line-height:1.5}.page th,.page td{border-bottom:1px solid #cdd4dd;padding:11px 18px 11px 0}.page th{color:var(--perle);font-weight:700}
+.page blockquote{margin:0 0 1.2em;padding:4px 0 4px 20px;border:0;border-left:3px solid var(--fond);border-radius:0}
+.page::after{content:"La justesse, en toute sérénité.";grid-column:texte;margin-top:clamp(60px,10vh,120px);color:var(--perle);font-size:clamp(21px,2vw,30px);font-weight:700;letter-spacing:-.015em}
+
+@media (max-width:820px) and (orientation:portrait){
+  body{font-size:17px;line-height:1.56}.page::before{padding:0;background-position:right -6px top 54px,0 0;background-size:auto var(--haut,min(56vw,330px)),auto}
+  .page>h1{max-width:none;padding-right:var(--bord);font-size:clamp(31px,9vw,58px)}.page:has(>h1)>h1{padding-top:var(--place,64px)}.page>h1+.maj{max-width:none;padding-right:var(--bord);font-size:16px}
+}
+@media (max-height:480px) and (orientation:landscape){.page>.retour{padding-top:14px}.page>.retour[href="/"]{margin-top:12px}.page>h1{padding-top:34px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:none}body::before,body::after,.page::before,.page>.retour{display:none}.page{display:block;background:none;padding:0}.page>h1,.page>h1+.maj{color:#000;padding:0 0 12px;max-width:none}body{font-size:11pt}}
