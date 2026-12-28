@@ -32,7 +32,7 @@ async function panneau(u, deja) {
 // ------------------------------------------------------------------ moteur, fil, état
 EFFETS.rideau = [`#version 300 es\nout vec2 vU;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vU=p*.5+.5;gl_Position=vec4(p,0.,1.);}`, `#version 300 es\nprecision highp float;in vec2 vU;out vec4 o;uniform vec4 uC;uniform vec4 uG;uniform vec2 uF;void main(){float y=1.-vU.y,a=uG.w*(uG.x>2.5?(1.-smoothstep(uG.y,uG.z,y))*smoothstep(uF.x,uF.y,vU.x):uG.x>1.5?max(1.-smoothstep(uG.y,uG.y+uF.x,y),smoothstep(uG.z-uF.y,uG.z,y)):1.-smoothstep(uG.y,uG.z,uG.x<.5?vU.x:vU.y));a=max(a,uC.a);o=vec4(uC.rgb*a,a);}`];
 const toile = el('<canvas id="toile" aria-hidden="true"></canvas>'), sonde = el('<i id="sonde" aria-hidden="true"><b>000</b></i>'); corps.prepend(toile, sonde);
-const m = new Moteur(toile, { seuil: 1.5, halo: .3, vignette: 0, dprMax: 2, doux: EFFETS, aLaMain: PARAMS.has('main'), perdu: () => relance() }), r = new Reserve(m, 5), p = new Ressort(0, 14, 1), corde = new Corde(14, 1.62, 15.5);
+const m = new Moteur(toile, { seuil: 1.5, halo: .3, vignette: 0, dprMax: 2, doux: EFFETS, aLaMain: PARAMS.has('main'), double: /^Apple/.test(navigator.vendor) || PARAMS.has('double'), perdu: () => relance() }), r = new Reserve(m, 5), p = new Ressort(0, 14, 1), corde = new Corde(14, 1.62, 15.5);
 // quand la 3D s'arrête, la page redevient une page ordinaire, avec ses images et ses vrais liens. mort : le programme ne touche plus à rien
 let mort = false; const relancee = history.state && history.state.relance || 0, simple = self.__repli;
 /** Où en est la lecture : la partie sous les yeux, et sa place dans l'écran. */

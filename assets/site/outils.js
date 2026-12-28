@@ -70,11 +70,13 @@ export class Reserve {
     f(o.scene, o.vu, dt, o.etat)
   }
 }
-/** Boucle d'affichage : en pause quand l'onglet est caché. panne : appelée si le dessin échoue trente images de suite. __avance(n) fait défiler n images pour les contrôles. */
+/** Boucle d'affichage : en pause quand l'onglet est caché. panne : appelée si le dessin échoue trente images de suite. __avance(n) fait défiler n images pour les contrôles.
+ *  m.double : l'image est dessinée en coulisse juste après l'affichage de la précédente, et montrée au rafraîchissement suivant. Safari n'affiche une image qu'une fois son dessin fini, dans le rafraîchissement où il est demandé : la carte graphique n'a alors qu'une partie du temps. Ainsi elle l'a en entier. Mesuré sur iPhone 14 : de 46-54 à 60 images par seconde, à netteté égale. */
 export function boucle(m, f, panne) {
   let ratees = 0; const dessine = (t, dt) => { try { f(t, dt); ratees = 0 } catch (e) { if (!ratees) console.error(e); if (++ratees > 30) panne() } };
-  let d = 0, t = 0, n = 0, s = 0; const compteur = PARAMS.has('mesure') && document.body.appendChild(Object.assign(document.createElement('div'), { id: 'mesure' }));
-  const pas = h => { if (m.perdu) return; requestAnimationFrame(pas); if (document.hidden) { d = 0; return } if (!d) d = h; const dt = Math.min(.05, (h - d) / 1000); if (window.__pause) { d = h; return } s += h - d; d = h; t += dt; if (++n === 60) { window.__ips = 6e4 / s; n = s = 0; if (compteur) compteur.textContent = Math.round(window.__ips) + ' images/s, netteté ' + m.dpr.toFixed(2).replace('.', ',') } if (dt > 0) m.regule(dt); dessine(t, dt) }; requestAnimationFrame(pas);
+  let d = 0, t = 0, n = 0, s = 0, du = -1; const C = m.double && new MessageChannel; if (C) C.port1.onmessage = () => { const e = du; du = -1; if (e < 0 || m.perdu || document.hidden || window.__pause) return; m.enCoulisse = true; dessine(t, e); m.enCoulisse = false };
+  const compteur = PARAMS.has('mesure') && document.body.appendChild(Object.assign(document.createElement('div'), { id: 'mesure' }));
+  const pas = h => { if (m.perdu) return; requestAnimationFrame(pas); if (document.hidden) { d = 0; return } if (!d) d = h; const dt = Math.min(.05, (h - d) / 1000); if (window.__pause) { d = h; return } s += h - d; d = h; t += dt; if (++n === 60) { window.__ips = 6e4 / s; n = s = 0; if (compteur) compteur.textContent = Math.round(window.__ips) + ' images/s, netteté ' + m.dpr.toFixed(2).replace('.', ',') } if (dt > 0) m.regule(dt); if (!C) return dessine(t, dt); m.montre(); if (du < 0) { du = dt; C.port2.postMessage(0) } else du = Math.min(.05, du + dt) /* l'image demandée n'est pas encore dessinée */ }; requestAnimationFrame(pas);
   window.__avance = (n, dt = 1 / 60) => { window.__pause = true; for (let i = 0; i < n; i++) { t += dt; f(t, dt) } return t }
 }
 
